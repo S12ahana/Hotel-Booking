@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Choose Your Hotel</h1>
+
+    <div class="hotel-list">
+      <!-- Hotel 1 -->
+  <div class="hotel-card">
+    <img src="https://images.unsplash.com/photo-1501117716987-c8e1ecb210a5?auto=format&fit=crop&w=800&q=80" alt="Hotel Paradise">
+    <div class="hotel-info">
+      <h2>Hotel Paradise</h2>
+      <p>Experience luxury and comfort with stunning ocean views and world-class dining.</p>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+      <a href="/hotel/Paradise" class="book-btn">Book Now</a>
+    </div>
+  </div>
+
+  <!-- Hotel 2 -->
+  <div class="hotel-card">
+    <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80" alt="City Lights Hotel">
+    <div class="hotel-info">
+      <h2>City Lights Hotel</h2>
+      <p>Located in the heart of the city with modern amenities and vibrant nightlife.</p>
+      <div class="rating">⭐⭐⭐⭐</div>
+      <a href="/hotel/CityLights" class="book-btn">Book Now</a>
+    </div>
+  </div>
+
+  <!-- Hotel 3 -->
+  <div class="hotel-card">
+    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Mountain Retreat">
+    <div class="hotel-info">
+      <h2>Mountain Retreat</h2>
+      <p>Escape into nature with cozy cabins, hiking trails, and breathtaking mountain views.</p>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+      <a href="/hotel/MountainRetreat" class="book-btn">Book Now</a>
+    </div>
+    </div>
+  </div>
+
+  <script>
+    function bookHotel(hotelName) {
+      // Redirect to booking page with hotel name
+      window.location.href = "/book?hotel=" + encodeURIComponent(hotelName);
+    }
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Hotel Booking</h1>
+
+    <label for="hotel">Choose Hotel:</label>
+    <select id="hotel" onchange="fetchRoomTypes()">
+      <option value="">--Select--</option>
+      {% for h in hotels %}
+        <option value="{{h}}">{{h}}</option>
+      {% endfor %}
+    </select>
+
+    <label for="room_type">Room Type:</label>
+    <select id="room_type"></select>
+
+    <label>Check-in Date:</label>
+    <input type="date" id="check_in">
+
+    <label>Check-out Date:</label>
+    <input type="date" id="check_out">
+
+    <label>No. of Adults:</label>
+    <input type="number" id="adults" value="2" min="1">
+
+    <label>No. of Children:</label>
+    <input type="number" id="children" value="0" min="0">
+
+    <button onclick="calculatePrice()">Calculate Price</button>
+
+    <h2 id="result"></h2>
+  </div>
+
+  <script>
+    async function fetchRoomTypes() {
+      let hotel = document.getElementById("hotel").value;
+      if(!hotel) return;
+
+      let res = await fetch("/get_room_types", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({hotel})
+      });
+      let data = await res.json();
+
+      let roomSelect = document.getElementById("room_type");
+      roomSelect.innerHTML = "";
+      data.forEach(rt => {
+        let opt = document.createElement("option");
+        opt.value = rt;
+        opt.textContent = rt;
+        roomSelect.appendChild(opt);
+      });
+    }
+
+    async function calculatePrice() {
+      let payload = {
+        hotel: document.getElementById("hotel").value,
+        room_type: document.getElementById("room_type").value,
+        check_in: document.getElementById("check_in").value,
+        check_out: document.getElementById("check_out").value,
+        adults: document.getElementById("adults").value,
+        children: document.getElementById("children").value,
+      };
+
+      let res = await fetch("/calculate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+      let data = await res.json();
+      document.getElementById("result").innerText = "Total Price: ₹ " + data.price;
+    }
+  </script>
+</body>
+</html>
+

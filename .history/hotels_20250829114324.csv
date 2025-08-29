@@ -1,0 +1,14 @@
+Hotel,RoomType,BasePrice,ExtraAdult,ExtraChild
+Hotel Sunrise,Single,2500,500,300
+Hotel Sunrise,Double,4500,800,600
+Hotel Paradise,Single,4000,800,500
+Hotel Paradise,Double,6000,1000,700
+Hotel Royal,Single,5500,1000,600
+Hotel Royal,Double,7500,1500,800
+Hotel MountainNest,Single,3000,600,350
+Hotel MountainNest,Single,5000,900,50
+GreenLeaf Villa,Single,4500,900,500
+GreenLeaf Villa,Double,4500,900,500
+Skyline Grand,Single,4500,900,500
+Skyline Grand,Double,4500,900,500
+

@@ -1,0 +1,7 @@
+Hotel_id,Hotel,RoomType,BasePrice,ExtraAdult,ExtraChild
+1,Hotel Sunrise,Single,2000,500,300
+1,Hotel Sunrise,Double,3000,600,400
+2,Hotel Paradise,Single,2500,600,350
+Hotel Paradise,Double,3500,700,450
+Hotel Royal,Single,2200,550,320
+Hotel Royal,Double,3200,650,420

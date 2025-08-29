@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Choose Your Hotel</h1>
+
+    <div class="hotel-list">
+      
+    </div>
+  </div>
+
+  <script>
+    function bookHotel(hotelName) {
+      // Redirect to booking page with hotel name
+      window.location.href = "/book?hotel=" + encodeURIComponent(hotelName);
+    }
+  </script>
+</body>
+</html>
+
+

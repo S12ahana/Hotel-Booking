@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Choose Your Hotel</h1>
+
+    <div class="hotel-list">
+      <!-- Hotel Sunrise -->
+      <div class="hotel-card">
+        <img src="hotel1.jpg" alt="Hotel Sunrise">
+        <h2>Hotel Sunrise</h2>
+        <p>Comfortable stay with ocean views, modern amenities, and great service.</p>
+        <a href="javascript:void(0)" onclick="bookHotel('Hotel Sunrise')" class="book-btn">Book Now</a>
+      </div>
+
+      <!-- Hotel Paradise -->
+      <div class="hotel-card">
+        <img src="hotel2.jpg" alt="Hotel Paradise">
+        <h2>Hotel Paradise</h2>
+        <p>Luxury rooms with a blend of nature and elegance. Perfect for vacations.</p>
+        <a href="javascript:void(0)" onclick="bookHotel('Hotel Paradise')" class="book-btn">Book Now</a>
+      </div>
+
+      <!-- Hotel Royal -->
+      <div class="hotel-card">
+        <img src="hotel3.jpg" alt="Hotel Royal">
+        <h2>Hotel Royal</h2>
+        <p>Premium stay in the heart of the city with top-class facilities.</p>
+        <a href="javascript:void(0)" onclick="bookHotel('Hotel Royal')" class="book-btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function bookHotel(hotelName) {
+      // Redirect to booking page with hotel name
+      window.location.href = "booking.html?hotel=" + encodeURIComponent(hotelName);
+    }
+  </script>
+</body>
+</html>

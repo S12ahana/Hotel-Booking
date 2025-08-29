@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book {{ hotel }}</title>
+</head>
+<body>
+  <h1>Book Hotel: {{ hotel }}</h1>
+
+  <label>Room Type:</label>
+  <select id="room_type">
+    {% for rt in room_types %}
+      <option value="{{ rt }}">{{ rt }}</option>
+    {% endfor %}
+  </select>
+
+  <label>Check-in Date:</label>
+  <input type="date" id="check_in">
+
+  <label>Check-out Date:</label>
+  <input type="date" id="check_out">
+
+  <label>No. of Adults:</label>
+  <input type="number" id="adults" value="2" min="1">
+
+  <label>No. of Children:</label>
+  <input type="number" id="children" value="0" min="0">
+
+  <button onclick="calculatePrice()">Calculate Price</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+    async function calculatePrice() {
+      let payload = {
+        hotel: "{{ hotel }}",
+        room_type: document.getElementById("room_type").value,
+        check_in: document.getElementById("check_in").value,
+        check_out: document.getElementById("check_out").value,
+        adults: document.getElementById("adults").value,
+        children: document.getElementById("children").value,
+      };
+
+      let res = await fetch("/calculate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+      let data = await res.json();
+
+      let resultBox = document.getElementById("result");
+      if (data.error) {
+        resultBox.innerText = "⚠️ " + data.error;
+        resultBox.style.color = "red";
+      } else {
+        resultBox.innerText = "Total Price: ₹ " + data.price;
+        resultBox.style.color = "green";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Choose Your Hotel</h1>
+
+    <div class="hotel-list">
+      <!-- Hotel 1 -->
+      <div class="hotel-card">
+        <img src="{{ url_for('static', filename='hotel1.jpg') }}" alt="Hotel 1">
+        <h2>Sea View Resort</h2>
+        <p>Enjoy a beautiful ocean view with luxury amenities, swimming pool, and spa facilities.</p>
+        <button onclick="bookHotel('Sea View Resort')">Book</button>
+      </div>
+
+      <!-- Hotel 2 -->
+      <div class="hotel-card">
+        <img src="{{ url_for('static', filename='hotel2.jpg') }}" alt="Hotel 2">
+        <h2>Mountain Escape</h2>
+        <p>Relax in the hills with breathtaking mountain scenery and cozy rooms.</p>
+        <button onclick="bookHotel('Mountain Escape')">Book</button>
+      </div>
+
+      <!-- Hotel 3 -->
+      <div class="hotel-card">
+        <img src="{{ url_for('static', filename='hotel3.jpg') }}" alt="Hotel 3">
+        <h2>City Central Inn</h2>
+        <p>Stay close to the heart of the city with modern rooms and easy access to attractions.</p>
+        <button onclick="bookHotel('City Central Inn')">Book</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function bookHotel(hotelName) {
+      // Redirect to booking page with hotel name
+      window.location.href = "/book?hotel=" + encodeURIComponent(hotelName);
+    }
+  </script>
+</body>
+</html>
+
+

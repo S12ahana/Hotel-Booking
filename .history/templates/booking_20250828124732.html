@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 id="hotel-name">Booking</h1>
+    <form class="booking-form">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="checkin">Check-in Date:</label>
+      <input type="date" id="checkin" name="checkin" required>
+
+      <label for="checkout">Check-out Date:</label>
+      <input type="date" id="checkout" name="checkout" required>
+
+      <label for="guests">Guests:</label>
+      <input type="number" id="guests" name="guests" min="1" required>
+
+      <button type="submit">Confirm Booking</button>
+    </form>
+  </div>
+
+  <script>
+    // Get hotel name from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const hotelName = urlParams.get("hotel");
+
+    if (hotelName) {
+      document.getElementById("hotel-name").textContent = "Booking at " + hotelName;
+    }
+  </script>
+</body>
+</html>

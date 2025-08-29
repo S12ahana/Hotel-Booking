@@ -1,0 +1,4 @@
+BookingID,CustomerName,Email,Phone,Hotel,RoomType,CheckIn,CheckOut,Adults,Children,TotalPrice
+1,Sahana J,sahana@example.com,9876543210,Hotel Sunrise,Double,2025-09-01,2025-09-05,2,1,13400
+2,Raj Kumar,rajkumar@example.com,9876501234,Hotel Paradise,Single,2025-09-10,2025-09-12,1,0,5000
+3,Priya Sharma,priya@example.com,9876512345,Hotel Royal,Double,2025-09-15,2025-09-18,3,2,16860

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body { background: #f9f9f9; }
+    .hotel-card { margin: 20px auto; max-width: 500px; }
+    .card-img-top { height: 200px; object-fit: cover; }
+  </style>
+  <script>
+    function bookHotel(hotelName) {
+      // Redirect to booking page with hotel name
+      window.location.href = "/book?hotel=" + encodeURIComponent(hotelName);
+    }
+  </script>
+</head>
+<body>
+  <div class="container mt-5">
+    <h1 class="text-center mb-4">Choose Your Hotel</h1>
+
+    <div class="card hotel-card">
+      <img src="https://via.placeholder.com/500x200?text=Hotel+Sunrise" class="card-img-top" alt="Hotel Sunrise">
+      <div class="card-body text-center">
+        <h5 class="card-title">Hotel Sunrise</h5>
+        <p class="card-text">Experience luxury with a beautiful sunrise view.</p>
+        <button class="btn btn-primary" onclick="bookHotel('Hotel Sunrise')">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card hotel-card">
+      <img src="https://via.placeholder.com/500x200?text=Hotel+Paradise" class="card-img-top" alt="Hotel Paradise">
+      <div class="card-body text-center">
+        <h5 class="card-title">Hotel Paradise</h5>
+        <p class="card-text">Stay in paradise with world-class service.</p>
+        <button class="btn btn-primary" onclick="bookHotel('Hotel Paradise')">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card hotel-card">
+      <img src="https://via.placeholder.com/500x200?text=Hotel+Royal" class="card-img-top" alt="Hotel Royal">
+      <div class="card-body text-center">
+        <h5 class="card-title">Hotel Royal</h5>
+        <p class="card-text">Live like royalty with premium comfort.</p>
+        <button class="btn btn-primary" onclick="bookHotel('Hotel Royal')">Book Now</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+
